@@ -96,7 +96,8 @@ const applicationTables = {
     squareFootage: v.optional(v.number()),
     bedrooms: v.optional(v.number()),
     bathrooms: v.optional(v.number()),
-    monthlyRent: v.number(),
+    monthlyRent: v.optional(v.number()),
+    annualRent: v.optional(v.number()),
     isOccupied: v.boolean(),
   })
     .index("by_property", ["propertyId"])

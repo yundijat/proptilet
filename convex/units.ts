@@ -82,7 +82,8 @@ export const update = mutation({
     squareFootage: v.optional(v.number()),
     bedrooms: v.optional(v.number()),
     bathrooms: v.optional(v.number()),
-    monthlyRent: v.number(),
+    monthlyRent: v.optional(v.number()),
+    annualRent: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const { userId, organization } = await getLoggedInUserWithOrg(ctx);
@@ -104,6 +105,7 @@ export const update = mutation({
       bedrooms: args.bedrooms,
       bathrooms: args.bathrooms,
       monthlyRent: args.monthlyRent,
+      annualRent: args.annualRent,
     });
   },
 });

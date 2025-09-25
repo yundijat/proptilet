@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
+import { Button } from "@/components/ui/button";
 
 interface PropertyFormProps {
   property?: any;
@@ -45,8 +46,8 @@ export function PropertyForm({ property, onClose, onSuccess }: PropertyFormProps
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+    <div className="fixed inset-0 bg-black opacity-90 flex items-center justify-center z-50">
+      <div className="bg-white max-h-[90vh] overflow-y-auto rounded-lg p-6 w-full max-w-md mx-4">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">
             {property ? "Edit Property" : "Add New Property"}
@@ -59,7 +60,12 @@ export function PropertyForm({ property, onClose, onSuccess }: PropertyFormProps
           </button>
         </div>
 
-        <form onSubmit={() => { void handleSubmit }} className="space-y-4">
+        <form onSubmit={(e) => { 
+          e.preventDefault();
+          void handleSubmit(e);
+           }} 
+           className="space-y-4"
+        >
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Property Name
@@ -133,21 +139,23 @@ export function PropertyForm({ property, onClose, onSuccess }: PropertyFormProps
             />
           </div>
 
-          <div className="flex space-x-3 pt-4">
-            <button
+          <div className="flex space-x-3 pt-4 w-full justify-between">
+            <Button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              variant="outline"
+              className="w-full"
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+              variant="default"
+              className="w-full"
             >
               {isSubmitting ? "Saving..." : property ? "Update" : "Create"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

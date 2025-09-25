@@ -3,6 +3,7 @@ import { api } from "../../../../convex/_generated/api";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface PropertyDetailsProps {
   propertyId: string;
@@ -21,6 +22,7 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
     bedrooms: "",
     bathrooms: "",
     monthlyRent: "",
+    annualRent: "",
   });
 
   if (property === undefined || units === undefined) {
@@ -38,7 +40,8 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
       squareFootage: unit.squareFootage?.toString() || "",
       bedrooms: unit.bedrooms?.toString() || "",
       bathrooms: unit.bathrooms?.toString() || "",
-      monthlyRent: unit.monthlyRent.toString(),
+      monthlyRent: unit.monthlyRent?.toString() || "",
+      annualRent: unit.annualRent?.toString() || "",
     });
   };
 
@@ -54,6 +57,7 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
         bedrooms: unitForm.bedrooms ? parseInt(unitForm.bedrooms) : undefined,
         bathrooms: unitForm.bathrooms ? parseFloat(unitForm.bathrooms) : undefined,
         monthlyRent: parseFloat(unitForm.monthlyRent),
+        annualRent: parseFloat(unitForm.annualRent),
       });
       
       setEditingUnit(null);
@@ -66,12 +70,12 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center space-x-4">
-        <button
+        <Button
+          variant="link"
           onClick={onBack}
-          className="text-blue-600 hover:text-blue-800"
         >
           ← Back to Properties
-        </button>
+        </Button>
       </div>
 
       <div className="bg-white rounded-lg shadow p-6">
@@ -129,27 +133,21 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
                   
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                     <div>
-                      <span className="text-gray-600">Rent:</span>
-                      <div className="font-medium">${unit.monthlyRent.toLocaleString()}/month</div>
+                      <span>Rent:</span>
+                      <div className="font-medium">₦{unit.annualRent ? unit.annualRent.toLocaleString() : 0}/year</div>
                     </div>
-                    {unit.squareFootage && (
                       <div>
-                        <span className="text-gray-600">Size:</span>
-                        <div className="font-medium">{unit.squareFootage} sq ft</div>
+                        <span>Size:</span>
+                        <div className="font-medium">{unit.squareFootage ? unit.squareFootage : 0} sq ft</div>
                       </div>
-                    )}
-                    {unit.bedrooms && (
                       <div>
-                        <span className="text-gray-600">Bedrooms:</span>
-                        <div className="font-medium">{unit.bedrooms}</div>
+                        <span>Bedrooms:</span>
+                        <div className="font-medium">{unit.bedrooms ? unit.bedrooms : 0}</div>
                       </div>
-                    )}
-                    {unit.bathrooms && (
                       <div>
-                        <span className="text-gray-600">Bathrooms:</span>
-                        <div className="font-medium">{unit.bathrooms}</div>
+                        <span>Bathrooms:</span>
+                        <div className="font-medium">{unit.bathrooms ? unit.bathrooms : 0}</div>
                       </div>
-                    )}
                   </div>
 
                   {unit.currentTenant && (
@@ -172,7 +170,7 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
                 
                 <button
                   onClick={() => { void handleEditUnit(unit) }}
-                  className="ml-4 text-gray-400 hover:text-blue-600"
+                  className="ml-4 text-gray-400 hover:text-primary"
                   title="Edit Unit"
                 >
                   <Pencil size={16} />
@@ -185,19 +183,27 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
 
       {/* Edit Unit Modal */}
       {editingUnit && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black opacity-90 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold">Edit Unit {editingUnit.unitNumber}</h3>
               <button
-                onClick={() => { void setEditingUnit(null) }}
-                className="text-gray-400 hover:text-gray-600"
+                onClick={(e) => { 
+                  e.preventDefault();
+                  void setEditingUnit(null);
+                }}
+                className="text-muted-foreground hover:text-destructive"
               >
                 ✕
               </button>
             </div>
 
-            <form onSubmit={() => { void handleUpdateUnit }} className="space-y-4">
+            <form onSubmit={(e) => { 
+                e.preventDefault();
+                void handleUpdateUnit(e);
+              }} 
+              className="space-y-4"
+            >
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Unit Number
@@ -213,15 +219,15 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Monthly Rent ($)
+                  Annual Rent (₦)
                 </label>
                 <input
                   type="number"
                   required
                   min="0"
                   step="0.01"
-                  value={unitForm.monthlyRent}
-                  onChange={(e) => { void setUnitForm({ ...unitForm, monthlyRent: e.target.value }) }}
+                  value={unitForm.annualRent}
+                  onChange={(e) => { setUnitForm({ ...unitForm, annualRent: e.target.value }) }}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
               </div>
@@ -235,7 +241,7 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
                     type="number"
                     min="0"
                     value={unitForm.squareFootage}
-                    onChange={(e) => { void setUnitForm({ ...unitForm, squareFootage: e.target.value }) }}
+                    onChange={(e) => { setUnitForm({ ...unitForm, squareFootage: e.target.value }) }}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
@@ -268,20 +274,25 @@ export function PropertyDetails({ propertyId, onBack }: PropertyDetailsProps) {
                 />
               </div>
 
-              <div className="flex space-x-3 pt-4">
-                <button
+              <div className="flex space-x-3 pt-4 w-full justify-between">
+                <Button
+                  variant="outline"
                   type="button"
-                  onClick={() => setEditingUnit(null)}
-                  className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                  onClick={(e) => { 
+                    e.preventDefault();
+                    void setEditingUnit(null);
+                  }}
+                  className="w-full"
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="default"
                   type="submit"
-                  className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="w-full"
                 >
                   Update Unit
-                </button>
+                </Button>
               </div>
             </form>
           </div>
