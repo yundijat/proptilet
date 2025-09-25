@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
 import { toast } from "sonner";
-import Spinner from "./ui/spinner";
-import { Card, CardHeader, CardContent, CardTitle } from "./ui/card";
+import Spinner from "@/components/ui/spinner";
+import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
 import { AlertTriangle, CreditCard } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function Payments() {
   const payments = useQuery(api.payments.list, {});
@@ -161,9 +162,10 @@ export function Payments() {
 
       {filteredPayments.length === 0 ? (
         <div className="text-center py-12">
-          <div className="text-6xl mb-4">💰</div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No payments found</h3>
-          <p className="text-gray-500">
+          {/* <div className="text-6xl mb-4">💰</div> */}
+          <CreditCard className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-medium mb-2">No payments found</h3>
+          <p className="mb-4">
             {statusFilter === "all" && propertyFilter === "all"
               ? "Payments will appear here once leases are created"
               : "No payments match the selected filters"
@@ -173,7 +175,7 @@ export function Payments() {
       ) : (
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">
+            <h3 className="text-lg font-medium">
               Payment History ({filteredPayments.length})
             </h3>
           </div>
@@ -183,7 +185,7 @@ export function Payments() {
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
                     <div className="flex items-center space-x-4 mb-2">
-                      <h4 className="text-lg font-medium text-gray-900">
+                      <h4 className="text-lg font-medium">
                         {payment.tenant?.firstName} {payment.tenant?.lastName}
                       </h4>
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(payment.status)}`}>
@@ -196,27 +198,27 @@ export function Payments() {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm mb-3">
                       <div>
-                        <span className="text-gray-600">Property:</span>
+                        <span>Property:</span>
                         <div className="font-medium">{payment.property?.name}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">Amount:</span>
+                        <span>Amount:</span>
                         <div className="font-medium text-lg">${payment.amount.toLocaleString()}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">Due Date:</span>
+                        <span>Due Date:</span>
                         <div className="font-medium">{new Date(payment.dueDate).toLocaleDateString()}</div>
                       </div>
                       {payment.paidDate && (
                         <div>
-                          <span className="text-gray-600">Paid Date:</span>
+                          <span>Paid Date:</span>
                           <div className="font-medium">{new Date(payment.paidDate).toLocaleDateString()}</div>
                         </div>
                       )}
                     </div>
 
                     {payment.notes && (
-                      <div className="text-sm text-gray-600 bg-gray-50 p-2 rounded">
+                      <div className="text-sm bg-gray-50 p-2 rounded">
                         <span className="font-medium">Notes:</span> {payment.notes}
                       </div>
                     )}
@@ -235,12 +237,12 @@ export function Payments() {
                   </div>
                   
                   {payment.status !== "paid" && (
-                    <button
+                    <Button
                       onClick={() => { void setShowPaymentModal(payment) }}
                       className="ml-4 bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700"
                     >
                       Mark as Paid
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import { useQuery } from "convex/react";
 import { useState } from "react";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,12 +9,9 @@ import {
   DollarSign, 
   AlertTriangle, 
   Clock, 
-  CreditCard,
   Activity,
   TrendingUp,
-  Home,
-  UserPlus,
-  Settings
+  ChartLine,
 } from "lucide-react";
 
 export function Dashboard() {
@@ -68,13 +65,13 @@ export function Dashboard() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">This Month Revenue</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">This Year Revenue</CardTitle>
+            <DollarSign className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₦{stats.thisMonthRevenue.toLocaleString()}</div>
+            <div className="text-2xl font-bold">₦{stats.thisYearRevenue.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">
-              Revenue this month
+              Revenue this year
             </p>
           </CardContent>
         </Card>
@@ -82,10 +79,10 @@ export function Dashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Overdue Payments</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-muted-foreground" />
+            <AlertTriangle className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-destructive">{stats.overduePayments}</div>
+            <div className="text-2xl font-bold">{stats.overduePayments}</div>
             <p className="text-xs text-muted-foreground">
               Payments requiring attention
             </p>
@@ -98,7 +95,7 @@ export function Dashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center">
-              <Activity className="h-5 w-5 mr-2" />
+              <Activity className="h-4 w-4 mr-2" />
               Recent Activity
             </CardTitle>
             <CardDescription>
@@ -108,7 +105,7 @@ export function Dashboard() {
           <CardContent>
             {recentActivity.length === 0 ? (
               <div className="text-center py-8">
-                <Activity className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <Activity className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
                 <p className="text-muted-foreground">No recent activity</p>
               </div>
             ) : (
@@ -118,8 +115,8 @@ export function Dashboard() {
                     <div className="flex-shrink-0">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                         activity.type === "payment" 
-                          ? "bg-green-100 text-green-600" 
-                          : "bg-blue-100 text-blue-600"
+                          ? "bg-green-100 text-green-500/80" 
+                          : "bg-blue-100 text-blue-500/80"
                       }`}>
                         {activity.type === "payment" ? (
                           <DollarSign className="h-4 w-4" />
@@ -152,7 +149,7 @@ export function Dashboard() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
-                <Clock className="h-5 w-5 mr-2" />
+                <Clock className="h-4 w-4 mr-2" />
                 Lease Renewals (next 30 days)
               </CardTitle>
               <CardDescription>Leases approaching end date</CardDescription>
@@ -160,7 +157,7 @@ export function Dashboard() {
             <CardContent>
               {!renewalReminders || renewalReminders.length === 0 ? (
                 <div className="text-center py-8">
-                  <Clock className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <Clock className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
                   <p className="text-muted-foreground">No upcoming renewals</p>
                 </div>
               ) : (
@@ -190,12 +187,18 @@ export function Dashboard() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
-                <CreditCard className="h-5 w-5 mr-2" />
+                <ChartLine className="h-4 w-4 mr-2" />
                 Data Exports
               </CardTitle>
               <CardDescription>Download CSV reports</CardDescription>
             </CardHeader>
             <CardContent>
+              {!properties || properties.length === 0 ? (
+                <div className="text-center py-8">
+                  <ChartLine className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No properties data to export</p>
+                </div>
+              ) : (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="space-y-1">
@@ -260,50 +263,13 @@ export function Dashboard() {
                   >
                     <Button variant="outline">Export Revenue CSV</Button>
                   </a>
+                  </div>
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
         </div>
       </div>
-
-      {/* Quick Actions */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Quick Actions</CardTitle>
-          <CardDescription>
-            Common tasks to manage your properties
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Button variant="outline" className="h-auto p-6 justify-start">
-              <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Home className="h-5 w-5 text-blue-600" />
-                </div>
-                <div className="text-left">
-                  <p className="font-medium">Add Property</p>
-                  <p className="text-sm text-muted-foreground">Create a new property</p>
-                </div>
-              </div>
-            </Button>
-            
-            <Button variant="outline" className="h-auto p-6 justify-start">
-              <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                  <UserPlus className="h-5 w-5 text-green-600" />
-                </div>
-                <div className="text-left">
-                  <p className="font-medium">Add Tenant</p>
-                  <p className="text-sm text-muted-foreground">Register a new tenant</p>
-                </div>
-              </div>
-            </Button>
-            
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

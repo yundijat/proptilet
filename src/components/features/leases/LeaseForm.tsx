@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 interface LeaseFormProps {
   onClose: () => void;
@@ -89,12 +91,13 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
       <div className="bg-white rounded-lg p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">Create New Lease</h3>
-          <button
+          <Button
+            variant="ghost"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-muted-foreground hover:text-destructive"
           >
-            ✕
-          </button>
+            <X className="h-4 w-4" />
+          </Button>
         </div>
 
         <form onSubmit={() => { void handleSubmit }} className="space-y-4">
@@ -285,20 +288,20 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
           </div>
 
           <div className="flex space-x-3 pt-4">
-            <button
+            <Button
+              variant="outline"
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              disabled={isSubmitting}
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
               disabled={isSubmitting || availableUnits.length === 0}
-              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
             >
               {isSubmitting ? "Creating..." : "Create Lease"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

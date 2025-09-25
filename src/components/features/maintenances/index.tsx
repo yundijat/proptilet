@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
 import { toast } from "sonner";
-import { MaintenanceForm } from "./MaintenanceForm";
+import { MaintenanceForm } from "@/components/features/maintenances/MaintenanceForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,12 +12,11 @@ import {
   AlertCircle, 
   CreditCard,
   Plus,
-  TrendingUp,
   CheckCircle,
   AlertTriangle
 } from "lucide-react";
 import { useErrorHandler } from "@/hooks/useErrorHandler";
-import { withErrorBoundary } from "./ErrorBoundary";
+import { withErrorBoundary } from "@/components/ErrorBoundary";
 
 function MaintenanceComponent() {
   const [showForm, setShowForm] = useState(false);
@@ -104,7 +103,7 @@ function MaintenanceComponent() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">In Progress</CardTitle>
-            <Clock className="h-4 w-4 text-muted-foreground" />
+            <Clock className="h-4 w-4 text-yellow-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{maintenanceStats.inProgressRequests}</div>
@@ -117,10 +116,10 @@ function MaintenanceComponent() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Urgent</CardTitle>
-            <AlertCircle className="h-4 w-4 text-muted-foreground" />
+            <AlertCircle className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-destructive">{maintenanceStats.urgentRequests}</div>
+            <div className="text-2xl font-bold">{maintenanceStats.urgentRequests}</div>
             <p className="text-xs text-muted-foreground">
               Require immediate attention
             </p>
@@ -152,7 +151,7 @@ function MaintenanceComponent() {
         <CardContent>
           {!recentMaintenanceRequests || recentMaintenanceRequests.length === 0 ? (
             <div className="text-center py-8">
-              <Wrench className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <Wrench className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
               <p className="text-muted-foreground">No recent maintenance requests</p>
             </div>
           ) : (
@@ -240,10 +239,10 @@ function MaintenanceComponent() {
           {/* Maintenance Requests List */}
           {maintenanceRequests.length === 0 ? (
             <div className="text-center py-12">
-              <Wrench className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <Wrench className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-medium mb-2">No maintenance requests</h3>
               <p className="text-muted-foreground mb-4">Get started by creating your first maintenance request.</p>
-              <Button onClick={() => setShowForm(true)}>
+              <Button variant="outline" onClick={() => setShowForm(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Create Request
               </Button>

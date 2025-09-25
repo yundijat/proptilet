@@ -58,6 +58,18 @@ export const initializePayment = mutation({
       return { success: true };
     }
 
+    // Check for pending payment instants not yet completed and return it.
+
+    // const pendingPaymentIntents = await ctx.db
+    //   .query("paymentIntents")
+    //   .withIndex("by_organization", (q) => q.eq("organizationId", args.organizationId))
+    //   .filter((q) => q.eq(q.field("status"), "pending") && q.eq(q.field("planId"), args.planId))
+    //   .first();
+    
+    // if (pendingPaymentIntents) {
+    //   return { reference: pendingPaymentIntents.reference };
+    // }
+
     // For paid plans, generate payment reference
     const reference = `ph_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     

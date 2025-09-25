@@ -12,10 +12,7 @@ import {
   Lock, 
   UserPlus, 
   LogIn, 
-  User,
   Building2,
-  CheckCircle,
-  ArrowRight
 } from "lucide-react";
 
 export function SignInForm() {

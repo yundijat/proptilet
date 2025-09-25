@@ -56,22 +56,24 @@ export const getStats = query({
     
     // Get this month's revenue
     const now = new Date();
-    const thisMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const thisMonthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    const thisYearStart = new Date(now.getFullYear(), 0, 1);
+    const thisYearEnd = new Date(now.getFullYear(), 11, 31);
     
-    const thisMonthPayments = await ctx.db
+    // Get this Year payments
+
+    const thisYearPayments = await ctx.db
       .query("payments")
       .withIndex("by_organization", (q) => q.eq("organizationId", organization._id))
       .filter((q) => 
         q.and(
           q.eq(q.field("status"), "paid"),
-          q.gte(q.field("paidDate"), thisMonthStart.toISOString().split('T')[0]),
-          q.lte(q.field("paidDate"), thisMonthEnd.toISOString().split('T')[0])
+          q.gte(q.field("paidDate"), thisYearStart.toISOString().split('T')[0]),
+          q.lte(q.field("paidDate"), thisYearEnd.toISOString().split('T')[0])
         )
       )
       .collect();
     
-    const thisMonthRevenue = thisMonthPayments.reduce((sum, payment) => sum + payment.amount, 0);
+    const thisYearRevenue = thisYearPayments.reduce((sum, payment) => sum + payment.amount, 0);
     
     // Get overdue payments count
     const today = new Date().toISOString().split('T')[0];
@@ -89,7 +91,7 @@ export const getStats = query({
     return {
       totalProperties: properties.length,
       occupancyRate,
-      thisMonthRevenue,
+      thisYearRevenue,
       overduePayments: overduePayments.length,
     };
   },

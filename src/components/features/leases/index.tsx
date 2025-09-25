@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
 import { toast } from "sonner";
-import { LeaseForm } from "./LeaseForm";
-import Spinner from "./ui/spinner";
-import { Button } from "./ui/button";
-import { Plus, X } from "lucide-react";
+import { LeaseForm } from "@/components/features/leases/LeaseForm";
+import Spinner from "@/components/ui/spinner";
+import { Button } from "@/components/ui/button";
+import { FileText, Plus, X } from "lucide-react";
 
 export function Leases() {
   const leases = useQuery(api.leases.list, {});
@@ -42,7 +42,6 @@ export function Leases() {
     <div className="space-y-6">
       <div className="flex justify-end items-center">
         <Button
-          variant="outline"
           onClick={() => setShowForm(true)}
         >
           <Plus className="h-4 w-4 mr-2" />
@@ -107,9 +106,10 @@ export function Leases() {
 
       {filteredLeases.length === 0 ? (
         <div className="text-center py-12">
-          <div className="text-6xl mb-4">📋</div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No leases found</h3>
-          <p className="text-gray-500 mb-4">
+          {/* <div className="text-6xl mb-4">📋</div> */}
+          <FileText className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-medium mb-2">No leases found</h3>
+          <p className="mb-4">
             {statusFilter === "all" 
               ? "Create your first lease to get started"
               : `No ${statusFilter} leases found`
@@ -128,7 +128,7 @@ export function Leases() {
       ) : (
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">
+            <h3 className="text-lg font-medium">
               {statusFilter === "all" ? "All Leases" : `${statusFilter.charAt(0).toUpperCase() + statusFilter.slice(1)} Leases`}
             </h3>
           </div>
@@ -138,7 +138,7 @@ export function Leases() {
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
                     <div className="flex items-center space-x-4 mb-2">
-                      <h4 className="text-lg font-medium text-gray-900">
+                      <h4 className="text-lg font-medium">
                         {lease.tenant?.firstName} {lease.tenant?.lastName}
                       </h4>
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${
@@ -154,34 +154,34 @@ export function Leases() {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm mb-3">
                       <div>
-                        <span className="text-gray-600">Property:</span>
+                        <span>Property:</span>
                         <div className="font-medium">{lease.property?.name}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">Unit:</span>
+                        <span>Unit:</span>
                         <div className="font-medium">Unit {lease.unit?.unitNumber}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">Monthly Rent:</span>
+                        <span>Monthly Rent:</span>
                         <div className="font-medium">${lease.monthlyRent.toLocaleString()}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">Start Date:</span>
+                        <span>Start Date:</span>
                         <div className="font-medium">{new Date(lease.startDate).toLocaleDateString()}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">End Date:</span>
+                        <span>End Date:</span>
                         <div className="font-medium">{new Date(lease.endDate).toLocaleDateString()}</div>
                       </div>
                       <div>
-                        <span className="text-gray-600">Security Deposit:</span>
+                        <span>Security Deposit:</span>
                         <div className="font-medium">${lease.securityDeposit?.toLocaleString()}</div>
                       </div>
                     </div>
 
                     {/* Days until expiration for active leases */}
                     {lease.status === "active" && (
-                      <div className="text-sm text-gray-600">
+                      <div className="text-sm">
                         {(() => {
                           const today = new Date();
                           const endDate = new Date(lease.endDate);

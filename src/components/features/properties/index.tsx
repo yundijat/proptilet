@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
-import { PropertyForm } from "./PropertyForm";
-import { PropertyDetails } from "./PropertyDetails";
-import { Pencil, Trash } from "lucide-react";
-import Spinner from "./ui/spinner";
-import { Button } from "./ui/button";
+import { api } from "../../../../convex/_generated/api";
+import { PropertyForm } from "@/components/features/properties/PropertyForm";
+import { PropertyDetails } from "@/components/features/properties/PropertyDetails";
+import { Home, Pencil, Plus, Trash } from "lucide-react";
+import Spinner from "@/components/ui/spinner";
+import { Button } from "@/components/ui/button";
 import { useErrorHandler } from "@/hooks/useErrorHandler";
-import { withErrorBoundary } from "./ErrorBoundary";
+import { withErrorBoundary } from "@/components/ErrorBoundary";
 
 function PropertiesComponent() {
   const properties = useQuery(api.properties.list, { includeArchived: false });
@@ -53,6 +53,7 @@ function PropertiesComponent() {
         <Button
           onClick={() => setShowForm(true)}
         >
+          <Plus className="h-4 w-4 mr-2" />
           Add Property
         </Button>
       </div>
@@ -73,13 +74,15 @@ function PropertiesComponent() {
 
       {properties.length === 0 ? (
         <div className="text-center py-12">
-          <div className="text-6xl mb-4">🏠</div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No properties yet</h3>
-          <p className="text-gray-500 mb-4">Get started by adding your first property</p>
+          {/* <div className="text-6xl mb-4">🏠</div> */}
+          <Home className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-medium mb-2">No properties yet</h3>
+          <p className="mb-4">Get started by adding your first property</p>
           <Button
             variant='outline'
             onClick={() => setShowForm(true)}
           >
+            <Plus className="h-4 w-4 mr-2" />
             Add Property
           </Button>
         </div>
@@ -90,8 +93,8 @@ function PropertiesComponent() {
               <div className="p-6">
                 <div className="flex justify-between items-start mb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">{property.name}</h3>
-                    <p className="text-sm text-gray-600">{property.address}</p>
+                    <h3 className="text-lg font-semibold">{property.name}</h3>
+                    <p className="text-sm">{property.address}</p>
                   </div>
                   <div className="flex space-x-2">
                     <button
@@ -123,19 +126,19 @@ function PropertiesComponent() {
 
                 <div className="space-y-2 mb-4">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Type:</span>
+                    <span>Type:</span>
                     <span className="font-medium capitalize">{property.type.replace('-', ' ')}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Total Units:</span>
+                    <span>Total Units:</span>
                     <span className="font-medium">{property.totalUnits}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Occupied:</span>
+                    <span>Occupied:</span>
                     <span className="font-medium">{property.occupiedUnits}/{property.unitCount}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Occupancy Rate:</span>
+                    <span>Occupancy Rate:</span>
                     <span className="font-medium">
                       {property.unitCount > 0 
                         ? Math.round((property.occupiedUnits / property.unitCount) * 100)
@@ -146,7 +149,7 @@ function PropertiesComponent() {
 
                 <button
                   onClick={() => setSelectedProperty(property._id)}
-                  className="w-full bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors"
+                  className="w-full bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors cursor-pointer"
                 >
                   View Details
                 </button>

@@ -84,33 +84,6 @@ export function PricingPage({ setCurrentPage }: PricingPageProps) {
     }
   ];
 
-  const getColorClasses = (color: string, type: string) => {
-    const colors = {
-      gray: {
-        bg: "bg-gray-50",
-        border: "border-gray-200",
-        text: "text-gray-600",
-        button: "bg-gray-600 hover:bg-gray-700",
-        badge: "bg-gray-100 text-gray-800"
-      },
-      blue: {
-        bg: "bg-blue-50",
-        border: "border-blue-200",
-        text: "text-blue-600",
-        button: "bg-blue-600 hover:bg-blue-700",
-        badge: "bg-blue-100 text-blue-800"
-      },
-      purple: {
-        bg: "bg-purple-50",
-        border: "border-purple-200",
-        text: "text-purple-600",
-        button: "bg-purple-600 hover:bg-purple-700",
-        badge: "bg-purple-100 text-purple-800"
-      }
-    };
-    return colors[color as keyof typeof colors][type as keyof typeof colors.gray];
-  };
-
   return (
     <div className="bg-background">
       {/* Hero Section */}

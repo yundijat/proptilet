@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 interface MaintenanceFormProps {
   request?: any;
@@ -86,12 +88,13 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
         <h2 className="text-xl font-semibold text-gray-900">
           {request ? "Edit Maintenance Request" : "New Maintenance Request"}
         </h2>
-        <button
+        <Button
           onClick={onClose}
-          className="text-gray-400 hover:text-gray-600"
+          variant="ghost"
+          className="text-muted-foreground hover:text-destructive"
         >
-          ✕
-        </button>
+          <X className="h-4 w-4" />
+        </Button>
       </div>
 
       <form onSubmit={() => { void handleSubmit } } className="space-y-4">
