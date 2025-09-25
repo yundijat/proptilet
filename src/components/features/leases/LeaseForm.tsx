@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
+import Spinner from "@/components/ui/spinner";
 
 interface LeaseFormProps {
   onClose: () => void;
@@ -38,13 +39,7 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
 
   if (properties === undefined || tenants === undefined) {
     return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-          <div className="flex justify-center items-center min-h-[200px]">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
-          </div>
-        </div>
-      </div>
+      <Spinner />
     );
   }
 
@@ -87,20 +82,23 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
   const availableUnits = units?.filter(unit => !unit.isOccupied) || [];
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">Create New Lease</h3>
           <Button
             variant="ghost"
             onClick={onClose}
-            className="text-muted-foreground hover:text-destructive"
+            className="text-muted-foreground hover:text-destructive hover:bg-transparent"
           >
             <X className="h-4 w-4" />
           </Button>
         </div>
 
-        <form onSubmit={() => { void handleSubmit }} className="space-y-4">
+        <form onSubmit={(e) => { 
+          e.preventDefault();
+          void handleSubmit(e);
+        }} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Tenant
@@ -287,18 +285,21 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
             </div>
           </div>
 
-          <div className="flex space-x-3 pt-4">
+          <div className="flex space-x-3 pt-4 w-full justify-between">
             <Button
               variant="outline"
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
+              className="w-full"
             >
               Cancel
             </Button>
             <Button
               type="submit"
+              variant="default"
               disabled={isSubmitting || availableUnits.length === 0}
+              className="w-full"
             >
               {isSubmitting ? "Creating..." : "Create Lease"}
             </Button>

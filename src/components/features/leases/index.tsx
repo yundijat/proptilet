@@ -95,8 +95,8 @@ export function Leases() {
             onClick={() => setStatusFilter(filter.id)}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               statusFilter === filter.id
-                ? "bg-white text-blue-600 shadow-sm"
-                : "text-gray-600 hover:text-gray-900"
+                ? "bg-white text-primary shadow-sm"
+                : "text-gray-600 hover:text-primary"
             }`}
           >
             {filter.label}
@@ -163,7 +163,7 @@ export function Leases() {
                       </div>
                       <div>
                         <span>Monthly Rent:</span>
-                        <div className="font-medium">${lease.monthlyRent.toLocaleString()}</div>
+                        <div className="font-medium">₦{lease.monthlyRent.toLocaleString() || 0}</div>
                       </div>
                       <div>
                         <span>Start Date:</span>
@@ -175,7 +175,7 @@ export function Leases() {
                       </div>
                       <div>
                         <span>Security Deposit:</span>
-                        <div className="font-medium">${lease.securityDeposit?.toLocaleString()}</div>
+                        <div className="font-medium">₦{lease.securityDeposit?.toLocaleString() || 0}</div>
                       </div>
                     </div>
 

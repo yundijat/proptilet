@@ -4,6 +4,7 @@ import { api } from "../../../../convex/_generated/api";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
+import Spinner from "@/components/ui/spinner";
 
 interface MaintenanceFormProps {
   request?: any;
@@ -76,9 +77,7 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
 
   if (properties === undefined || tenants === undefined) {
     return (
-      <div className="flex justify-center items-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
-      </div>
+      <Spinner />
     );
   }
 
