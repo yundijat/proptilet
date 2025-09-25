@@ -153,7 +153,7 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
                 <option value="">Select a unit</option>
                 {availableUnits.map((unit) => (
                   <option key={unit._id} value={unit._id}>
-                    Unit {unit.unitNumber} - ${unit.monthlyRent.toLocaleString()}/month
+                    Unit {unit.unitNumber} - ₦{unit.annualRent?.toLocaleString()}/year
                     {unit.bedrooms && ` (${unit.bedrooms}BR)`}
                     {unit.bathrooms && ` ${unit.bathrooms}BA`}
                   </option>
@@ -227,7 +227,7 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Monthly Rent ($)
+                Monthly Rent (₦)
               </label>
               <input
                 type="number"
@@ -242,7 +242,7 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Security Deposit ($) (optional)
+                Security Deposit (₦) (optional)
               </label>
               <input
                 type="number"
@@ -259,7 +259,7 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Agent Fee ($) (optional)
+                Agent Fee (₦) (optional)
               </label>
               <input
                 type="number"
@@ -273,7 +273,7 @@ export function LeaseForm({ onClose, onSuccess }: LeaseFormProps) {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Legal Fee ($) (optional)
+                Legal Fee (₦) (optional)
               </label>
               <input
                 type="number"

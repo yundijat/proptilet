@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
+import { X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface TenantFormProps {
   tenant?: any;
@@ -12,7 +14,7 @@ export function TenantForm({ tenant, onClose, onSuccess }: TenantFormProps) {
   const [formData, setFormData] = useState({
     firstName: tenant?.firstName || "",
     lastName: tenant?.lastName || "",
-    email: tenant?.email || "",
+    email: tenant?.email || undefined,
     phone: tenant?.phone || "",
     emergencyContact: tenant?.emergencyContact || "",
     emergencyPhone: tenant?.emergencyPhone || "",
@@ -45,21 +47,25 @@ export function TenantForm({ tenant, onClose, onSuccess }: TenantFormProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black opacity-90 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">
             {tenant ? "Edit Tenant" : "Add New Tenant"}
           </h3>
-          <button
+          <Button
+            variant="ghost"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-muted-foreground hover:text-destructive hover:bg-transparent"
           >
-            ✕
-          </button>
+            <X className="h-4 w-4" /> 
+          </Button>
         </div>
 
-        <form onSubmit={() => { void handleSubmit }} className="space-y-4">
+        <form onSubmit={(e) => { 
+          e.preventDefault();
+          void handleSubmit(e);
+        }} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -86,20 +92,6 @@ export function TenantForm({ tenant, onClose, onSuccess }: TenantFormProps) {
               />
             </div>
           </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Phone
@@ -110,10 +102,22 @@ export function TenantForm({ tenant, onClose, onSuccess }: TenantFormProps) {
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              placeholder="(555) 123-4567"
+              placeholder="234 xxx xxx xxxx"
             />
           </div>
 
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Email (Optional)
+            </label>
+            <input
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="your@email.com"
+            />
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Emergency Contact (Optional)
@@ -136,25 +140,26 @@ export function TenantForm({ tenant, onClose, onSuccess }: TenantFormProps) {
               value={formData.emergencyPhone}
               onChange={(e) => setFormData({ ...formData, emergencyPhone: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              placeholder="(555) 123-4567"
+              placeholder="234 xxx xxx xxxx"
             />
           </div>
 
-          <div className="flex space-x-3 pt-4">
-            <button
+          <div className="flex space-x-3 pt-4 w-full justify-between">
+            <Button
               type="button"
+              variant="outline"
               onClick={onClose}
-              className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              className="w-full"
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+              className="w-full"
             >
               {isSubmitting ? "Saving..." : tenant ? "Update" : "Create"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

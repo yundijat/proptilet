@@ -106,8 +106,8 @@ const applicationTables = {
   tenants: defineTable({
     firstName: v.string(),
     lastName: v.string(),
-    email: v.string(),
     phone: v.string(),
+    email: v.optional(v.string()),
     emergencyContact: v.optional(v.string()),
     emergencyPhone: v.optional(v.string()),
     idProof: v.optional(v.id("_storage")),
