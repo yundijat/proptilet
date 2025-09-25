@@ -17,6 +17,7 @@ export function Payments() {
   const [propertyFilter, setPropertyFilter] = useState<string>("all");
   const [showPaymentModal, setShowPaymentModal] = useState<any>(null);
   const [paymentNotes, setPaymentNotes] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const markAsPaid = useMutation(api.payments.markAsPaid);
 
@@ -27,6 +28,7 @@ export function Payments() {
   }
 
   const handleMarkAsPaid = async (paymentId: string, notes?: string) => {
+    setIsSubmitting(true);
     try {
       await markAsPaid({ 
         id: paymentId as any,
@@ -37,6 +39,8 @@ export function Payments() {
       setPaymentNotes("");
     } catch (error) {
       toast.error("Failed to mark payment as paid");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -253,7 +257,7 @@ export function Payments() {
 
       {/* Mark as Paid Modal */}
       {showPaymentModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold">Mark Payment as Paid</h3>
@@ -298,21 +302,26 @@ export function Payments() {
               </div>
 
               <div className="flex space-x-3">
-                <button
+                <Button
+                  variant="outline"
+                  type="button"
                   onClick={() => {
                     void setShowPaymentModal(null);
                     setPaymentNotes("");
                   }}
-                  className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                  className=" w-full"
+                  disabled={isSubmitting}
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
+                  type="submit"
                   onClick={() => { void handleMarkAsPaid(showPaymentModal._id, paymentNotes) }}
-                  className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                  className=" w-full flex-1 px-4 py-2 bg-green-600 hover:bg-green-700"
+                  disabled={isSubmitting}
                 >
                   Mark as Paid
-                </button>
+                </Button>
               </div>
             </div>
           </div>

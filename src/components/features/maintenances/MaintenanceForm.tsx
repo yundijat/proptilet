@@ -26,6 +26,8 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
     notes: request?.notes || "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const properties = useQuery(api.properties.list, {});
   const tenants = useQuery(api.tenants.list, {});
   const createRequest = useMutation(api.maintenance.create);
@@ -45,7 +47,7 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+    setIsSubmitting(true);
     try {
       if (request) {
         // Update existing request
@@ -72,6 +74,8 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
       onSuccess();
     } catch (error) {
       toast.error("Failed to save maintenance request");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -90,13 +94,16 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
         <Button
           onClick={onClose}
           variant="ghost"
-          className="text-muted-foreground hover:text-destructive"
+          className="text-muted-foreground hover:text-destructive hover:bg-transparent"
         >
           <X className="h-4 w-4" />
         </Button>
       </div>
 
-      <form onSubmit={() => { void handleSubmit } } className="space-y-4">
+      <form onSubmit={(e) => { 
+        e.preventDefault();
+        void handleSubmit(e);
+      }} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -254,20 +261,24 @@ export function MaintenanceForm({ request, onClose, onSuccess }: MaintenanceForm
           </div>
         )}
 
-        <div className="flex justify-end space-x-3 pt-4">
-          <button
+        <div className="flex space-x-3 pt-4 w-full justify-between">
+          <Button
             type="button"
+            variant="outline"
             onClick={onClose}
-            className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+            className="w-full"
+            disabled={isSubmitting}
           >
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button
             type="submit"
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            variant="default"
+            className="w-full"
+            disabled={isSubmitting}
           >
             {request ? "Update Request" : "Create Request"}
-          </button>
+          </Button>
         </div>
       </form>
     </div>
