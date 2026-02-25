@@ -1,29 +1,64 @@
-# Tenancy Tracking Web Application
-  
-This is a project built with [Chef](https://chef.convex.dev) using [Convex](https://convex.dev) as its backend.
- You can find docs about Chef with useful information like how to deploy to production [here](https://docs.convex.dev/chef).
-  
-This project is connected to the Convex deployment named [`giant-jellyfish-845`](https://dashboard.convex.dev/d/giant-jellyfish-845).
-  
-## Project structure
-  
-The frontend code is in the `app` directory and is built with [Vite](https://vitejs.dev/).
-  
-The backend code is in the `convex` directory.
-  
-`npm run dev` will start the frontend and backend servers.
+# Proptilet — Tenancy Tracking Web Application
 
-## App authentication
+Lightweight property and tenancy management web app built with React + Vite (frontend) and Convex (backend).
 
-Chef apps use [Convex Auth](https://auth.convex.dev/) with Anonymous auth for easy sign in. You may wish to change this before deploying your app.
+## Tech stack
+- Frontend: Vite, React, TypeScript, Tailwind CSS, shadcn/ui
+- Backend: Convex (functions, queries, mutations, http routes)
 
-## Developing and deploying your app
+## Quick start
+Prerequisites: Node 18+ and npm or yarn.
 
-Check out the [Convex docs](https://docs.convex.dev/) for more information on how to develop with Convex.
-* If you're new to Convex, the [Overview](https://docs.convex.dev/understanding/) is a good place to start
-* Check out the [Hosting and Deployment](https://docs.convex.dev/production/) docs for how to deploy your app
-* Read the [Best Practices](https://docs.convex.dev/understanding/best-practices/) guide for tips on how to improve you app further
+Install dependencies:
 
-## HTTP API
+```bash
+npm install
+```
 
-User-defined http routes are defined in the `convex/router.ts` file. We split these routes into a separate file from `convex/http.ts` to allow us to prevent the LLM from modifying the authentication routes.
+Run development server (frontend + Convex dev):
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## Project layout
+- convex/: Convex backend functions, schema, http routes, and generated API artifacts.
+- src/: React app source (App shell, pages, components, features).
+- mvpPlan.md: Project MVP and production readiness plan.
+
+Key Convex files:
+- [convex/router.ts](convex/router.ts) — HTTP route definitions
+- [convex/http.ts](convex/http.ts) — Convex http router (internal handlers)
+- [convex/schema.ts](convex/schema.ts) — database schema & indexes
+
+## Environment
+Copy and populate `env.example` with required environment variables before running in non-dev environments. Secrets (API keys, Convex project tokens) should never be committed to source control.
+
+## Convex notes
+- This project uses Convex for auth and data storage. See the Convex dashboard linked in the original Chef project for deployment details.
+- Follow Convex function guidelines in `convex/` (validators, new function syntax, and index-first queries).
+
+## Development notes & conventions
+- Use the validators provided in Convex functions for args/returns.
+- Enforce org/role checks server-side for all mutations and queries.
+- Prefer small, focused changes; keep database migrations/indexes in `convex/schema.ts`.
+
+## Where to look next
+- Frontend entry: [src/main.tsx](src/main.tsx)
+- App shell and routes: [src/App.tsx](src/App.tsx)
+- Convex backend: [convex/](convex/)
+
+## Contributing
+Open issues or PRs for bug fixes, documentation, and small features. For larger changes, open an issue first to discuss the design.
+
+## License
+Project license not specified — add one if you plan to publish.
+
+## More
+See `mvpPlan.md` for the project's production-readiness checklist and roadmap.
